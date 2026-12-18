@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://photospec.example/sitemap.xml
+Sitemap: https://id-photo-tool-lovi5.vercel.app/sitemap.xml

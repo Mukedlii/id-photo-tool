@@ -62,6 +62,13 @@
     img.src = url;
   }
   fileInput.addEventListener("change", function () { loadFile(fileInput.files[0]); });
+  dropZone.addEventListener("click", function (e) {
+    if (e.target === fileInput) return; // the picker click bubbles up; don't reopen it
+    fileInput.click();
+  });
+  dropZone.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+  });
   ["dragover", "dragleave", "drop"].forEach(function (ev) {
     dropZone.addEventListener(ev, function (e) {
       e.preventDefault();

@@ -5,7 +5,7 @@ import json, os, shutil, sys, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "app")
 SITE = os.path.join(ROOT, "site")
-DOMAIN = os.environ.get("PHOTOSPEC_DOMAIN", "https://photospec.example")  # set real domain at deploy
+DOMAIN = os.environ.get("PHOTOSPEC_DOMAIN", "https://id-photo-tool-lovi5.vercel.app")
 
 with open(os.path.join(APP, "specs.json"), encoding="utf-8") as f:
     data = json.load(f)
