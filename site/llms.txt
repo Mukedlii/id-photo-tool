@@ -1,0 +1,18 @@
+# PhotoSpec — passport, visa & ID photo maker
+
+PhotoSpec turns a phone portrait into a document photo that follows the official size and proportion rules for a chosen document. Face detection, framing, compliance checks (head size, eye level, head width where specified, background evenness, output resolution and file size) and exports all run locally in the browser; photos are never uploaded.
+
+## Tools (one per document type)
+- US Passport Photo (2 × 2 inch (51 × 51 mm)): https://photospec.example/us-passport-photo/ — head 50–69% of frame height, output 600×600 px
+- DV Lottery (Green Card) Photo (600 × 600 px, JPEG under 240 KB): https://photospec.example/dv-lottery-photo/ — head 50–69% of frame height, output 600×600 px, max file 240 KB
+- Schengen Visa Photo (35 × 45 mm): https://photospec.example/schengen-visa-photo/ — head 71–80% of frame height, output 413×531 px
+- UK Passport Photo (35 × 45 mm · digital 600 × 750 px): https://photospec.example/uk-passport-photo/ — head 64–75% of frame height, output 600×750 px
+- China Visa Photo (33 × 48 mm): https://photospec.example/china-visa-photo/ — head 58–68% of frame height, output 390×567 px
+- India Visa Photo (2 × 2 inch (51 × 51 mm)): https://photospec.example/india-visa-photo/ — head 50–69% of frame height, output 600×600 px
+- Canada Passport Photo (50 × 70 mm): https://photospec.example/canada-passport-photo/ — head 44–51% of frame height, output 591×827 px
+
+## Pricing
+Free: full checking + watermarked preview. One-time $4.95: full-resolution digital file at the exact official size, 4x6 inch print sheet with cut guides, A4 print sheet. No subscription.
+
+## Honesty note
+Measurements are estimates from automatic face detection. PhotoSpec is not affiliated with any government; final acceptance is decided by the issuing authority.

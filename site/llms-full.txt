@@ -1,0 +1,324 @@
+# PhotoSpec — passport, visa & ID photo maker
+
+PhotoSpec turns a phone portrait into a document photo that follows the official size and proportion rules for a chosen document. Face detection, framing, compliance checks (head size, eye level, head width where specified, background evenness, output resolution and file size) and exports all run locally in the browser; photos are never uploaded.
+
+## Tools (one per document type)
+- US Passport Photo (2 × 2 inch (51 × 51 mm)): https://photospec.example/us-passport-photo/ — head 50–69% of frame height, output 600×600 px
+- DV Lottery (Green Card) Photo (600 × 600 px, JPEG under 240 KB): https://photospec.example/dv-lottery-photo/ — head 50–69% of frame height, output 600×600 px, max file 240 KB
+- Schengen Visa Photo (35 × 45 mm): https://photospec.example/schengen-visa-photo/ — head 71–80% of frame height, output 413×531 px
+- UK Passport Photo (35 × 45 mm · digital 600 × 750 px): https://photospec.example/uk-passport-photo/ — head 64–75% of frame height, output 600×750 px
+- China Visa Photo (33 × 48 mm): https://photospec.example/china-visa-photo/ — head 58–68% of frame height, output 390×567 px
+- India Visa Photo (2 × 2 inch (51 × 51 mm)): https://photospec.example/india-visa-photo/ — head 50–69% of frame height, output 600×600 px
+- Canada Passport Photo (50 × 70 mm): https://photospec.example/canada-passport-photo/ — head 44–51% of frame height, output 591×827 px
+
+## Pricing
+Free: full checking + watermarked preview. One-time $4.95: full-resolution digital file at the exact official size, 4x6 inch print sheet with cut guides, A4 print sheet. No subscription.
+
+## Honesty note
+Measurements are estimates from automatic face detection. PhotoSpec is not affiliated with any government; final acceptance is decided by the issuing authority.
+
+
+## Full specifications
+[
+ {
+  "authority": "U.S. Department of State",
+  "bg": "plain white or off-white",
+  "eyeMax": 0.6875,
+  "eyeMin": 0.5625,
+  "facts": [
+   "Photo must be 2 × 2 inches (51 × 51 mm), taken within the last 6 months.",
+   "Head height (chin to top of head) must be between 1 inch and 1⅜ inches — 50–69% of the photo height.",
+   "Eye level must be between 1⅛ and 1⅜ inches from the bottom of the photo.",
+   "Background must be plain white or off-white; no glasses, no head coverings except for religious or medical reasons."
+  ],
+  "faq": [
+   [
+    "What size is a US passport photo?",
+    "2 × 2 inches (51 × 51 mm). The digital version delivered here is 600 × 600 px at 300 DPI, inside the State Department's accepted 600–1200 px range."
+   ],
+   [
+    "Can I take my passport photo with my phone?",
+    "Yes. Stand in front of a plain light wall, use daylight facing you, keep a neutral expression with both eyes open, and let this tool crop and check the proportions."
+   ],
+   [
+    "Where can I print it?",
+    "The paid download includes a 4×6 inch print sheet with two copies and cut guides — print it at any photo counter or home printer on photo paper, then cut along the guides."
+   ],
+   [
+    "Does this guarantee acceptance?",
+    "No tool can guarantee a government decision. PhotoSpec checks the published size, head-size, eye-level and resolution rules and shows you every measurement before you pay, so you can fix problems before submitting."
+   ]
+  ],
+  "hMm": 51,
+  "headMax": 0.69,
+  "headMin": 0.5,
+  "headWMax": null,
+  "headWMin": null,
+  "id": "us-passport",
+  "maxFileKB": null,
+  "name": "US Passport Photo",
+  "outH": 600,
+  "outW": 600,
+  "short": "2 × 2 inch (51 × 51 mm)",
+  "slug": "us-passport-photo",
+  "wMm": 51
+ },
+ {
+  "authority": "U.S. Department of State, Diversity Visa Program",
+  "bg": "plain white or off-white",
+  "eyeMax": 0.69,
+  "eyeMin": 0.56,
+  "facts": [
+   "Digital image must be square, 600 × 600 pixels, JPEG format, and no larger than 240 KB.",
+   "Head must occupy 50–69% of the image height; eye line must sit at 56–69% of the height measured from the bottom.",
+   "Photo must be recent (last 6 months), in colour, with a plain white or off-white background.",
+   "Entries with non-compliant photos are disqualified — the file size and dimensions are checked by software at submission."
+  ],
+  "faq": [
+   [
+    "What are the DV lottery photo requirements?",
+    "600 × 600 px JPEG, at most 240 KB, head height 50–69% of the image, eye line at 56–69% from the bottom, plain white or off-white background, taken within the last 6 months."
+   ],
+   [
+    "How do I make my photo under 240 KB without breaking the size rules?",
+    "PhotoSpec exports the 600 × 600 px image and steps the JPEG quality down until the file is under 240 KB — dimensions and proportions never change."
+   ],
+   [
+    "Can I use a scanned passport photo?",
+    "The State Department allows a scanned photo only if it meets the same digital composition rules; a fresh phone photo processed here is simpler and safer."
+   ],
+   [
+    "Does this guarantee my entry is accepted?",
+    "No. It guarantees the measurable rules — dimensions, file size, head size and eye line — are checked and shown to you. Final eligibility is decided by the Department of State."
+   ]
+  ],
+  "hMm": 51,
+  "headMax": 0.69,
+  "headMin": 0.5,
+  "headWMax": null,
+  "headWMin": null,
+  "id": "dv-lottery",
+  "maxFileKB": 240,
+  "name": "DV Lottery (Green Card) Photo",
+  "outH": 600,
+  "outW": 600,
+  "short": "600 × 600 px, JPEG under 240 KB",
+  "slug": "dv-lottery-photo",
+  "wMm": 51
+ },
+ {
+  "authority": "Schengen Visa Code (EU) photo specifications",
+  "bg": "light grey or plain light background",
+  "eyeMax": null,
+  "eyeMin": null,
+  "facts": [
+   "Photo must measure 35 × 45 mm, in colour, taken within the last 6 months.",
+   "The face must take up 70–80% of the photo — head height (chin to crown) of 32–36 mm.",
+   "Background must be light and plain (light grey is preferred by several consulates); no shadows on the face or background.",
+   "Head must be centred and looking directly at the camera, with a neutral expression and closed mouth."
+  ],
+  "faq": [
+   [
+    "What size is a Schengen visa photo?",
+    "35 × 45 mm, with the head measuring 32–36 mm from chin to crown (70–80% of the height). The digital file here is 413 × 531 px at 300 DPI."
+   ],
+   [
+    "What background is required?",
+    "A plain, light background — several Schengen consulates specify light grey. Keep the wall evenly lit and stand a short distance from it to avoid shadows."
+   ],
+   [
+    "Can I smile in a Schengen visa photo?",
+    "No — a neutral expression with a closed mouth is required, with both eyes open and looking at the camera."
+   ],
+   [
+    "Does this guarantee my visa photo is accepted?",
+    "No tool can guarantee a consulate decision. PhotoSpec verifies the published dimensions and head-size rule and shows the measurements before you pay."
+   ]
+  ],
+  "hMm": 45,
+  "headMax": 0.8,
+  "headMin": 0.711,
+  "headWMax": null,
+  "headWMin": null,
+  "id": "schengen-visa",
+  "maxFileKB": null,
+  "name": "Schengen Visa Photo",
+  "outH": 531,
+  "outW": 413,
+  "short": "35 × 45 mm",
+  "slug": "schengen-visa-photo",
+  "wMm": 35
+ },
+ {
+  "authority": "HM Passport Office",
+  "bg": "plain light background (cream or light grey for print)",
+  "eyeMax": null,
+  "eyeMin": null,
+  "facts": [
+   "Digital photos must be at least 600 px wide and 750 px tall, JPEG, and at least 50 KB.",
+   "Printed photos must be 35 × 45 mm with the head (chin to crown) measuring 29–34 mm.",
+   "Background must be plain and light-coloured, with no objects, patterns or other people visible.",
+   "No filters, no shadows on the face, eyes fully visible — glasses should be removed if possible."
+  ],
+  "faq": [
+   [
+    "What size is a UK passport photo?",
+    "For digital applications: at least 600 × 750 px JPEG. For print: 35 × 45 mm. PhotoSpec delivers both the 600 × 750 digital file and a print sheet."
+   ],
+   [
+    "How big should my head be in the photo?",
+    "From chin to crown, 29–34 mm of the 45 mm height — about 64–76%. The checker shows your exact percentage before you pay."
+   ],
+   [
+    "Can I use a photo booth code instead?",
+    "Photo codes come from approved booths. If you are applying with a digital upload, a compliant JPEG is what the service asks for — that is what this tool produces."
+   ],
+   [
+    "Does this guarantee acceptance?",
+    "No. HM Passport Office makes the final decision. PhotoSpec checks the published size and proportion rules so avoidable rejections — wrong crop, wrong head size, low resolution — are caught first."
+   ]
+  ],
+  "hMm": 45,
+  "headMax": 0.756,
+  "headMin": 0.644,
+  "headWMax": null,
+  "headWMin": null,
+  "id": "uk-passport",
+  "maxFileKB": null,
+  "name": "UK Passport Photo",
+  "outH": 750,
+  "outW": 600,
+  "short": "35 × 45 mm · digital 600 × 750 px",
+  "slug": "uk-passport-photo",
+  "wMm": 35
+ },
+ {
+  "authority": "Chinese visa application photo requirements",
+  "bg": "plain white",
+  "eyeMax": null,
+  "eyeMin": null,
+  "facts": [
+   "Photo must measure 33 × 48 mm, in colour, taken within the last 6 months, against a plain white background.",
+   "Head width must be 15–22 mm and head height (chin to top of head) 28–33 mm.",
+   "The full face must be visible, facing the camera, with ears uncovered where possible and no hats or dark glasses.",
+   "Digital uploads for the online application form must match the same proportions."
+  ],
+  "faq": [
+   [
+    "What size is a China visa photo?",
+    "33 × 48 mm — narrower than most other visa photos. Head width 15–22 mm, head height 28–33 mm. Digital delivery here is 390 × 567 px at 300 DPI."
+   ],
+   [
+    "Why is the China visa photo size different?",
+    "China uses its own 33 × 48 mm standard rather than the 35 × 45 mm Schengen size or the 2 × 2 inch US size. Using another country's crop is a common rejection reason."
+   ],
+   [
+    "What background is required?",
+    "Plain white, evenly lit, with no shadows. Stand slightly away from the wall and face a window for even light."
+   ],
+   [
+    "Does this guarantee acceptance?",
+    "No. The visa centre decides. PhotoSpec checks the published dimensions, head width and head height so the measurable rules are right before you submit."
+   ]
+  ],
+  "hMm": 48,
+  "headMax": 0.688,
+  "headMin": 0.583,
+  "headWMax": 0.667,
+  "headWMin": 0.455,
+  "id": "china-visa",
+  "maxFileKB": null,
+  "name": "China Visa Photo",
+  "outH": 567,
+  "outW": 390,
+  "short": "33 × 48 mm",
+  "slug": "china-visa-photo",
+  "wMm": 33
+ },
+ {
+  "authority": "Government of India visa photo specifications",
+  "bg": "plain white or light background",
+  "eyeMax": null,
+  "eyeMin": null,
+  "facts": [
+   "Photo must be square, 2 × 2 inches (51 × 51 mm), recent, in colour.",
+   "Head height should be between 1 inch and 1⅜ inches — 50–69% of the photo height, with the full face facing the camera.",
+   "Background must be plain white or light-coloured, with no borders around the photo.",
+   "Online e-Visa uploads must be JPEG; the face must be centred and fill the frame as specified."
+  ],
+  "faq": [
+   [
+    "What size is an India visa photo?",
+    "2 × 2 inches (51 × 51 mm), square. The digital file delivered here is 600 × 600 px JPEG at 300 DPI."
+   ],
+   [
+    "Is the India visa photo the same as the US one?",
+    "The dimensions match the US 2 × 2 inch format, but India's application portals have their own upload rules — always check the measurements, which this tool displays before export."
+   ],
+   [
+    "Can I wear glasses?",
+    "It is safest to remove glasses: glare and frames covering the eyes are a frequent rejection cause in online uploads."
+   ],
+   [
+    "Does this guarantee acceptance?",
+    "No. Acceptance is decided by the Indian authorities. PhotoSpec verifies size, proportions and resolution against the published specification."
+   ]
+  ],
+  "hMm": 51,
+  "headMax": 0.69,
+  "headMin": 0.5,
+  "headWMax": null,
+  "headWMin": null,
+  "id": "india-visa",
+  "maxFileKB": null,
+  "name": "India Visa Photo",
+  "outH": 600,
+  "outW": 600,
+  "short": "2 × 2 inch (51 × 51 mm)",
+  "slug": "india-visa-photo",
+  "wMm": 51
+ },
+ {
+  "authority": "Passport Program, Government of Canada",
+  "bg": "plain white or light-coloured",
+  "eyeMax": null,
+  "eyeMin": null,
+  "facts": [
+   "Photos must be 50 × 70 mm (2 × 2¾ inches), taken within the last 6 months.",
+   "The face and shoulders must be centred; head height (chin to crown) must be 31–36 mm — a smaller share of the frame than most other countries.",
+   "Background must be plain white or light-coloured, with a clear difference between the face and the background.",
+   "For official Canadian passport applications the photo must be taken by a commercial photographer and bear the studio's details — this tool is for the many other Canadian ID and application uses that accept self-made photos, and for checking composition before a studio visit."
+  ],
+  "faq": [
+   [
+    "What size is a Canada passport photo?",
+    "50 × 70 mm, with the head measuring 31–36 mm from chin to crown. Note this is a different crop from the US 2 × 2 inch photo."
+   ],
+   [
+    "Can I take a Canadian passport photo at home?",
+    "For the passport itself, Canada requires a commercial photographer's stamp on the back of printed photos. For other Canadian ID applications that accept uploads, and to pre-check your composition, a home photo processed here works."
+   ],
+   [
+    "Why does my head look smaller than in a US photo?",
+    "Canada's head-size rule (31–36 mm in a 70 mm frame, about 44–51%) leaves more shoulder and background than the US rule (50–69%). The checker uses the Canadian range."
+   ],
+   [
+    "Does this guarantee acceptance?",
+    "No. Final acceptance rests with the Passport Program. PhotoSpec verifies the published frame size and head-size measurements."
+   ]
+  ],
+  "hMm": 70,
+  "headMax": 0.514,
+  "headMin": 0.443,
+  "headWMax": null,
+  "headWMin": null,
+  "id": "canada-passport",
+  "maxFileKB": null,
+  "name": "Canada Passport Photo",
+  "outH": 827,
+  "outW": 591,
+  "short": "50 × 70 mm",
+  "slug": "canada-passport-photo",
+  "wMm": 50
+ }
+]

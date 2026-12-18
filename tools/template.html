@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="{{CANONICAL}}">
+<link rel="stylesheet" href="/style.css">
+<script>window.PAGE_SPEC="{{SPEC_ID}}";window.PHOTOSPEC_SPECS={{SPECS_JSON}};</script>
+<script src="/config.js"></script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="/">Photo<span>Spec</span></a>
+  <nav>{{SPEC_LINKS}}</nav>
+</header>
+<main>
+  <h1>{{H1}}</h1>
+  <p class="sub">{{SUB}}</p>
+
+  <section class="card" id="tool">
+    <div id="drop" role="button" tabindex="0" aria-label="Upload a photo">
+      <strong>Drop a photo here or tap to choose one</strong><br>
+      A plain selfie-style portrait works best: face the camera, daylight, plain wall behind you.
+      <div class="privacy">Your photo never leaves your device — detection, cropping and checks all run in your browser.</div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <label class="f" for="spec-select">Document type</label>
+        <select id="spec-select"></select>
+        <canvas id="editor" width="480" height="480"></canvas>
+        <label class="f" for="zoom">Zoom (frame size)</label>
+        <input type="range" id="zoom" min="0.25" max="1" step="0.005" value="0.6">
+        <div>
+          <button type="button" class="ghost" id="bg-btn">Make background white (beta)</button>
+        </div>
+        <p id="note" aria-live="polite">Load a photo to start.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Compliance check — {{SPEC_NAME}}</h3>
+        <div id="verdict" class="verdict warn">Load a photo to see the checks.</div>
+        <ul id="checks"></ul>
+        <p class="small">Checks are estimates computed from automatic face detection against the published {{AUTHORITY}} rules. They catch the measurable failures — wrong size, wrong head size, wrong eye level, low resolution — before you submit. Final acceptance is always decided by the issuing authority.</p>
+        <h3>Export</h3>
+        <div>
+          <button type="button" class="ghost" id="free-btn">Free preview (watermark)</button>
+        </div>
+        <div id="paywall">
+          <p><span class="price">{{PRICE}}</span> <span class="small">one-time · no subscription</span></p>
+          <p class="small">Full export includes: the exact-size digital file ({{OUT_SIZE}}), a 4×6″ print sheet with cut guides, and an A4 print sheet. Pay once, download immediately, re-export as often as you need on this device.</p>
+          <a class="btn" id="buy-btn" href="#" rel="noopener">Unlock full export — {{PRICE}}</a>
+          <div>
+            <button type="button" id="digital-btn">Download digital file</button>
+            <button type="button" id="sheet4-btn">Download 4×6 print sheet</button>
+            <button type="button" id="sheetA4-btn">Download A4 print sheet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>{{SPEC_NAME}} requirements</h2>
+    <ul class="facts">{{FACTS_LIS}}</ul>
+    <p class="small">Source: published photo specifications of {{AUTHORITY}}. Always double-check the current rules on the authority's website before a paid application.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Take a photo</strong> — phone camera, daylight facing you, plain light wall, neutral expression, no glasses.</li>
+      <li><strong>Upload it here</strong> — the tool detects your face and frames it to the {{SPEC_NAME}} proportions automatically. Drag and zoom to fine-tune.</li>
+      <li><strong>Read the checks</strong> — head size, eye level, centring, background and resolution, each shown with your actual measurement.</li>
+      <li><strong>Export</strong> — free watermarked preview, or unlock the full-size digital file and print sheets for {{PRICE}}.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Questions</h2>
+    {{FAQ_HTML}}
+  </section>
+
+  <section class="card">
+    <h2>Other documents</h2>
+    <p class="spec-links">{{SPEC_LINKS}}</p>
+  </section>
+</main>
+<footer class="site">
+  PhotoSpec is a private tool and is not affiliated with any government or issuing authority. Measurements are estimates to help you prepare a compliant photo; acceptance is decided solely by the authority you apply to. Photos are processed locally in your browser and are never uploaded.
+</footer>
+<script src="/geometry.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
