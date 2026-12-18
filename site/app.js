@@ -87,13 +87,26 @@
       });
     });
   }
+  // Create a vision task (createFromOptions takes the fileset as its first
+  // argument). Try the GPU delegate first and fall back to CPU: the GPU/WebGL
+  // path fails outright in some browsers (WKWebView, headless), where task
+  // creation must not give up. If both delegates fail, the caller's catch
+  // still reports the feature as unavailable.
+  function createVisionTask(createFromOptions, fileset, baseOptions, extraOptions) {
+    function withDelegate(delegate) {
+      var options = { baseOptions: Object.assign({}, baseOptions, { delegate: delegate }) };
+      Object.assign(options, extraOptions);
+      return createFromOptions(fileset, options);
+    }
+    return withDelegate("GPU").catch(function () { return withDelegate("CPU"); });
+  }
   function detectFace(canvas) {
     return loadVision().then(function (v) {
       if (!faceDetector) {
-        return v.m.FaceDetector.createFromOptions({
-          baseOptions: { modelAssetPath: "/vendor/blaze_face_short_range.tflite" },
-          runningMode: "IMAGE", minDetectionConfidence: 0.5
-        }).then(function (d) { faceDetector = d; return runDetect(canvas); });
+        return createVisionTask(v.m.FaceDetector.createFromOptions, v.fileset,
+          { modelAssetPath: "/vendor/blaze_face_short_range.tflite" },
+          { runningMode: "IMAGE", minDetectionConfidence: 0.5 }
+        ).then(function (d) { faceDetector = d; return runDetect(canvas); });
       }
       return runDetect(canvas);
     }).catch(function () {
@@ -136,10 +149,10 @@
     note("Replacing background… this runs on your device and can take a few seconds.");
     loadVision().then(function (v) {
       if (!segmenter) {
-        return v.m.ImageSegmenter.createFromOptions({
-          baseOptions: { modelAssetPath: "/vendor/selfie_segmenter.tflite" },
-          runningMode: "IMAGE", outputCategoryMask: true, outputConfidenceMasks: false
-        }).then(function (s) { segmenter = s; return makeWhiteBg(v); });
+        return createVisionTask(v.m.ImageSegmenter.createFromOptions, v.fileset,
+          { modelAssetPath: "/vendor/selfie_segmenter.tflite" },
+          { runningMode: "IMAGE", outputCategoryMask: true, outputConfidenceMasks: false }
+        ).then(function (s) { segmenter = s; return makeWhiteBg(v); });
       }
       return makeWhiteBg(v);
     }).catch(function () { note("Background replacement is unavailable in this browser — your original background will be used."); });
